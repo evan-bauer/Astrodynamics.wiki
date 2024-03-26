@@ -1,6 +1,6 @@
 Welcome to the Astrodynamics wiki!
 
-* [Documentation](../Documentation-home)
+* [Documentation](../Documentation)
   * Classes
   * Functions
 * Simulating satellite motion
