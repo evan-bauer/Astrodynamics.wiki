@@ -1,5 +1,3 @@
-# Documentation
-
 * Classes
   * Body
   * System
