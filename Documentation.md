@@ -1,4 +1,4 @@
-* [Classes](Documentation/Classes)
+* [Classes](Documentation-Classes)
   * Body
   * System
   * Trajectory
