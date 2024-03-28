@@ -87,33 +87,108 @@ Finally, the Cartesian state vectors representing the position and velocity vect
 
 ## Bessel Summation - Elliptical Trajectories
 
-Elliptical trajectories are most accurately calculated by determining the initial mean eccentric anomaly $`M_{E_0} = E_0`$ and using the mean angular motion to estimate the eccentric anomaly. The mean anomaly $`M`$
-in terms of the eccentric anomaly $`E`$ is given by:
+Elliptical trajectories are most accurately calculated by determining the initial mean eccentric anomaly $`M_{E_0} = E_0`$ and using the mean angular motion to estimate the eccentric anomaly. The mean anomaly $`M`$ in terms of the eccentric anomaly $`E`$ is given by:
 
 $$\begin{align}
 M  &= E - e \sin{E} \tag{8}
 \end{align}$$
 
-And thus there is not an analytical solution to solve for the eccentric anomaly as a function of time and must be solved numerically. If it is assumed $`t_0 = 0`$, the initial eccentric anomaly $`E_0`$ can be computed from the initial true anomaly $`\nu_0`$, which in turn can be expressed as the initial mean anomaly $`M_0`$:
+And thus there is not an analytical solution to solve for the eccentric anomaly as a function of time and must be solved numerically. If it is assumed the epoch $`t_0 = 0`$ and the satellite is *not* at periapsis, the initial eccentric anomaly $`E_0`$ can be computed from the initial true anomaly $`\nu_0`$, which in turn can be expressed as the initial mean anomaly $`M_0`$:
 
 $$\begin{align}
-E_0 &= \arctan \left( \sqrt{1 - e^2} \frac{\sin \nu_0}{e + \cos \nu_0} \right) \tag{9.1} \\
-M_0 &= E_0 - e \sin{E_0} \tag{9.2}
+M_0 &= \arctan2 \left( -\sqrt{1 - e^2} \sin{\nu_0}, -e-\cos{\nu_0}\right) + 180 - e \frac{\sqrt{1-e^2} \sin{\nu_0}}{1 + e \cos{\nu_0}} \tag{9}
 \end{align}$$
 
 Which can be substituted into Kepler's equation:
 
 $$\begin{align}
-M - M_0 &= n (t - t_0) \tag{10.1} \\
-M - M_0 &= E - \sin{E} - \left(E_0 - \sin{E_0} \right) \tag{10.2}
+M &= E - e \sin{E} + M_0 \tag{10.1} \\
+M(t) &= n \Delta t + M_0 \tag{10.2}
 \end{align}$$
 
-Due to the lack of a closed-form solution, the relations can be solved via the Newton-Raphson root-finding method and expressed as a Fourier series including a [Bessel function](https://en.wikipedia.org/wiki/Bessel_function) of the first kind $`J_x`$ as such:
+Due to the lack of a closed-form solution, the relations can be solved using the Newton-Raphson method and finding the root of the function:
 
 $$\begin{align}
-E &= M(t) + 2 \sum^{\infty}_{x=1}{\frac{J_n(xe)}{x} \sin(xM(t))} \tag{11}
+f(E) &= 0 = E - e \sin{E} - M(t) \tag{11}
 \end{align}$$
+
+Whose solution can be expressed as a Fourier series including a [Bessel function](https://en.wikipedia.org/wiki/Bessel_function) of the first kind $`J_x`$ as:
+
+$$\begin{align}
+E(t) &= M(t) + 2 \sum^{\infty}_{x=1}{\frac{J_n(xe)}{x} \sin(xM(t))} \tag{12}
+\end{align}$$
+
+Once the eccentric anomaly at each time $`t`$ is computed, the range of values can then be converted back into the true anomaly with:
+
+$$\begin{align}
+\beta &= \frac{e}{1+\sqrt{1-e^2}} \tag{13.1} \\
+\nu &= E + 2 \arctan \left(\frac{\beta \sin{E}}{1-\beta \cos{E}}\right) \tag{13.2}
+\end{align}$$
+
+Finally, the Cartesian state vectors then can be determined with the `keplerian_2_cartesian` function.
 
 <a name="newton"/> 
 
 ## Newton-Raphson Method - Hyperbolic Trajectories
+
+Simulating hyperbolic trajectories by determination of the true anomaly as a function of time is more accurate than ODE integration albeit more computationally expensive. Hyperbolic trajectories also have certain unique caveats setting them apart from bound orbits. The semi-major axis is negative, the eccentricity is greater than 1, and the orbit is not periodic. 
+
+As usual, before simulation, it is necessary to determine the initial mean hyperbolic anomaly. However, instead of explicitly finding $`M_0`$, the epoch $`t_0`$ will be determined. To do so, we must find the magnitude of the satellite's specific angular momentum:
+
+$$\begin{align}
+h &= |\vec{r} \times \vec{v}| \tag{14}
+\end{align}$$
+
+Which can be used to determine the epoch $`t_0`$:
+
+$$\begin{align}
+t_0 &= \frac{h^3}{\mu^2} (e^2 -1)^{-\frac{3}{2}} \tag{15}
+\end{align}$$
+
+Next, the mean hyperbolic anomaly can be determined with Kepler's equation:
+
+$$\begin{align}
+M(t) &= \sqrt{\frac{\mu}{-a^3}} (t - t_0) \tag{16.1} \\
+  &= n(t  - t_0) \tag{16.2}
+\end{align}$$
+
+For hyperbolic trajectories, the mean anomaly is imaginary, and hyperbolic trigonometric functions will be needed to model them. As such, Kepler's equation for hyperbolae is similar to that of elliptical trajectories, but not identical:
+
+$$\begin{align}
+M &= e \sinh{F} - F \tag{17}
+\end{align}$$
+
+The relation between the mean anomaly and the hyperbolic anomaly $`F`$, (sometimes $`H`$), must then be solved with the Newton-Raphson method and [SciPy's `newton` algorithm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.newton.html). The function $`f(F)`$ and its derivatives then are passed to the algorithm:
+
+$$\begin{align}
+f(F) &= e \sinh{F} - F - M(t) \tag{18.1} \\
+f'(F) &= e \cosh{F} - 1 \tag{18.2} \\
+f''(F) &= e \sinh{F} \tag{18.3} \\
+\end{align}$$
+
+After solving for the hyperbolic anomaly at each time being simulated, the next steps are slightly more complicated, as Astrodynamics handles the hyperbolic anomalies differently. When the results of the Newton-Raphson solver are returned, depending on where the satellite is along its trajectory, the returned anomaly may be outside the allowed domain:
+
+$$\begin{align}
+|F| &\le \arccos\left(-\frac{1}{e}\right) \tag{19}
+\end{align}$$
+
+For the indices in the solution array where the hyperbolic anomaly is not within the allowed domain, $`360\degree`$ is subtracted from the angle, making the hyperbolic anomaly at those indices negative, ensuring they are in the allowed domain. The solution array is then converted to the corresponding true anomaly where the conversion considers the absolute value of the hyperbolic anomaly:
+
+$$\begin{align}
+\tanh \frac{|F|}{2} &= \sqrt{\frac{e-1}{e+1}} \tan{\frac{\nu}{2}} \tag{20.1} \\
+|\nu| &= 2 \arctan \left( \sqrt{\frac{e-1}{e+1}} \tanh{\frac{|F|}{2}}\right) \tag{20.2}
+\end{align}$$
+
+The array of true anomalies then must be made negative at the same indices as are negative in the array of hyperbolic anomalies. Why? Well:
+
+<ol type="A">
+ <li>It ensures that the angles are within the allowed domain</li>
+ <li>It is virtually identical to the plot of true anomalies derived from an equivalent simulation using ODE integration</li>
+ <li>I think the resulting true anomalies to make more sense in the context of gravitational encounters</li>
+ <li>It emphasizes the aperiodicity of hyperbolic trajectories</li>
+ <li>It works.</li>
+</ol>
+
+To elaborate, the true anomaly is defined as the angle between a satellite's argument of periapsis and the position of the satellite, meaning the satellite's true anomaly at periapsis is $`0`$. So, when the satellite enters a massive planet's gravitational sphere of influence, the true anomaly (when omitting the above outlined steps) will be positive, implying that the satellite has already surpassed periapsis. However, if the true anomaly when the satellite enters an object's sphere of influence is negative, the implication is that, as the mean anomaly monotonically increases as a function of time, the satellite is instead approaching periapsis. Additionally, with respect to the application of this convention to a hyperbolic trajectory, the sign of the true anomaly is also the sign of the radial velocity of the satellite.
+
+Anyway, with the hyperbolic anomalies converted to the corresponding true anomalies, the state vectors can again be computed with the `keplerian_2_cartesian` function.
