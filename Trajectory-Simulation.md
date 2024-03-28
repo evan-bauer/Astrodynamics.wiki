@@ -111,7 +111,7 @@ M - M_0 &= E - \sin{E} - \left(E_0 - \sin{E_0} \right) \tag{10.2}
 Due to the lack of a closed-form solution, the relations can be solved via the Newton-Raphson root-finding method and expressed as a Fourier series including a [Bessel function](https://en.wikipedia.org/wiki/Bessel_function) of the first kind $`J_x`$ as such:
 
 $$\begin{align}
-E &= M(t) + 2 \sum^{\infty}_{x=1}{\frac{J_n(xe)}{x} \sin(xM)} \tag{11}
+E &= M(t) + 2 \sum^{\infty}_{x=1}{\frac{J_n(xe)}{x} \sin(xM(t))} \tag{11}
 \end{align}$$
 
 <a name="newton"/> 
