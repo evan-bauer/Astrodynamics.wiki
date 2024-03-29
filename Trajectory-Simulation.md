@@ -19,7 +19,7 @@ The only data necessary to compute the motion of a satellite is the system's [st
 From the initial position $`\vec{r_0}`$ and velocity $`\vec{v_0}`$ of the satellite, the change in velocity in each direction is given by:
 
 $$\begin{align}
-r_0 &= x_0 \hat{x} + y_0 \hat{y} + z_0 \hat{z}  \tag{1.1} \\
+\vec{r_0} &= x_0 \hat{x} + y_0 \hat{y} + z_0 \hat{z}  \tag{1.1} \\
 \ddot{x} &= - \frac{\mu}{|\vec{r}|^3} x_0 \hat{x} \tag{1.2} \\
 \ddot{y} &= - \frac{\mu}{|\vec{r}|^3} y_0 \hat{y} \tag{1.3} \\
 \ddot{z} &= - \frac{\mu}{|\vec{r}|^3} z_0 \hat{z} \tag{1.4} \\
