@@ -131,6 +131,9 @@ Finally, the Cartesian state vectors then can be determined with the `keplerian_
 
 ## Newton-Raphson Method - Hyperbolic Trajectories
 
+> [!CAUTION]
+> This section partially contains information out-of-date with the current release of Astrodynamics and is pending further review.
+
 Simulating hyperbolic trajectories by determination of the true anomaly as a function of time is more accurate than ODE integration albeit more computationally expensive. Hyperbolic trajectories also have certain unique caveats setting them apart from bound orbits. The semi-major axis is negative, the eccentricity is greater than 1, and the orbit is not periodic. 
 
 As usual, before simulation, it is necessary to determine the initial mean hyperbolic anomaly. However, instead of explicitly finding $`M_0`$, the epoch $`t_0`$ will be determined. To do so, we must find the magnitude of the satellite's specific angular momentum:
