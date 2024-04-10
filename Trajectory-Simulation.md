@@ -131,58 +131,48 @@ Finally, the Cartesian state vectors then can be determined with the `keplerian_
 
 ## Newton-Raphson Method - Hyperbolic Trajectories
 
-> [!CAUTION]
-> This section partially contains information out-of-date with the current release of Astrodynamics and is pending further review.
+Simulating hyperbolic trajectories by determination of the true anomaly as a function of time is more accurate than ODE integration albeit more computationally expensive. Hyperbolic trajectories also have certain unique caveats setting them apart from bound orbits. The semi-major axis is negative, the eccentricity is greater than 1, and the orbit is aperiodic. 
 
-Simulating hyperbolic trajectories by determination of the true anomaly as a function of time is more accurate than ODE integration albeit more computationally expensive. Hyperbolic trajectories also have certain unique caveats setting them apart from bound orbits. The semi-major axis is negative, the eccentricity is greater than 1, and the orbit is not periodic. 
-
-As usual, before simulation, it is necessary to determine the initial mean hyperbolic anomaly. However, instead of explicitly finding $`M_0`$, the epoch $`t_0`$ will be determined. To do so, we must find the magnitude of the satellite's specific angular momentum:
+As usual, before simulation, it is necessary to determine the initial mean anomaly $`M_0`$ and hyperbolic anomaly $`F_0`$:
 
 $$\begin{align}
-h &= |\vec{r} \times \vec{v}| \tag{14}
+F_0 &= \text{sign} (\nu) \text{arccosh} \left( \frac{e + \cos \nu}{1 + e \cos \nu} \right) \tag{14}
 \end{align}$$
 
-Which can be used to determine the epoch $`t_0`$:
+The hyperbolic anomaly also must have the same sign as the true anomaly, provided the true anomaly is negative and the satellite is approaching periapsis. With the initial hyperbolic anomaly, the corresponding mean anomaly is obtained from the Kepler equation for hyperbolic trajectories:
 
 $$\begin{align}
-t_0 &= \frac{h^3}{\mu^2} (e^2 -1)^{-\frac{3}{2}} \tag{15}
+M_0 &= e \sinh F_0 - F_0 \tag{15}
 \end{align}$$
 
-Next, the mean hyperbolic anomaly can be determined with Kepler's equation:
+Next, the mean anomaly can be expressed as a function of time:
 
 $$\begin{align}
-M(t) &= \sqrt{\frac{\mu}{-a^3}} (t - t_0) \tag{16.1} \\
-  &= n(t  - t_0) \tag{16.2}
-\end{align}$$
-
-For hyperbolic trajectories, the mean anomaly is imaginary, and hyperbolic trigonometric functions will be needed to model them. As such, Kepler's equation for hyperbolae is similar to that of elliptical trajectories, but not identical:
-
-$$\begin{align}
-M &= e \sinh{F} - F \tag{17}
+M(t) &= n \Delta t + M_0 \tag{16}
 \end{align}$$
 
 The relation between the mean anomaly and the hyperbolic anomaly $`F`$, (sometimes $`H`$), must then be solved with the Newton-Raphson method and [SciPy's `newton` algorithm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.newton.html). The function $`f(F)`$ and its derivatives then are passed to the algorithm:
 
 $$\begin{align}
-f(F) &= e \sinh{F} - F - M(t) \tag{18.1} \\
-f'(F) &= e \cosh{F} - 1 \tag{18.2} \\
-f''(F) &= e \sinh{F} \tag{18.3} \\
+f(F) &= e \sinh{F} - F - M(t) \tag{17.1} \\
+f'(F) &= e \cosh{F} - 1 \tag{17.2} \\
+f''(F) &= e \sinh{F} \tag{17.3} \\
 \end{align}$$
 
 After solving for the hyperbolic anomaly at each time being simulated, the next steps are slightly more complicated, as Astrodynamics handles the hyperbolic anomalies differently. When the results of the Newton-Raphson solver are returned, depending on where the satellite is along its trajectory, the returned anomaly may be outside the allowed domain:
 
 $$\begin{align}
-|F| &\le \arccos\left(-\frac{1}{e}\right) \tag{19}
+|F| &\le \arccos\left(-\frac{1}{e}\right) \tag{18}
 \end{align}$$
 
-For the indices in the solution array where the hyperbolic anomaly is not within the allowed domain, $`360\degree`$ is subtracted from the angle, making the hyperbolic anomaly at those indices negative, ensuring they are in the allowed domain. The solution array is then converted to the corresponding true anomaly where the conversion considers the absolute value of the hyperbolic anomaly:
+For the indices in the solution array where the hyperbolic anomaly is not within the allowed domain, $`360\degree`$ are subtracted from the angle, making the hyperbolic anomaly at those indices negative, ensuring they are in the allowed domain. The solution array is then converted to the corresponding true anomaly where the conversion considers the absolute value of the hyperbolic anomaly:
 
 $$\begin{align}
-\tanh \frac{|F|}{2} &= \sqrt{\frac{e-1}{e+1}} \tan{\frac{\nu}{2}} \tag{20.1} \\
-|\nu| &= 2 \arctan \left( \sqrt{\frac{e-1}{e+1}} \tanh{\frac{|F|}{2}}\right) \tag{20.2}
+\tanh \frac{|F|}{2} &= \sqrt{\frac{e-1}{e+1}} \tan{\frac{\nu}{2}} \tag{19.1} \\
+|\nu| &= 2 \arctan \left( \sqrt{\frac{e-1}{e+1}} \tanh{\frac{|F|}{2}}\right) \tag{19.2}
 \end{align}$$
 
-The array of true anomalies then must be made negative at the same indices as are negative in the array of hyperbolic anomalies. Why? Well:
+The array of true anomalies then must be made negative at the same indices as are negative in the array of hyperbolic anomalies, corresponding to a negative radial velocity. If the radial velocities are positive (and the satellite is moving away from the primary body), the hyperbolic anomalies can be converted to their equivalent true anomaly values without any special treatment. Why? Well:
 
 <ol type="A">
  <li>It ensures that the angles are within the allowed domain</li>
