@@ -1,5 +1,3 @@
-# Trajectory Simulation
-
 This page covers the procedures used when simulating satellites' motion about primary objects and the formulae used to arrive at these individual solutions.
 
 Below are the methods for determination of a satellite's motion based on the type of trajectory (circular, elliptical, parabolic, hyperbolic):
@@ -20,9 +18,9 @@ From the initial position $`\vec{r_0}`$ and velocity $`\vec{v_0}`$ of the satell
 
 $$\begin{align}
 \vec{r_0} &= x_0 \hat{x} + y_0 \hat{y} + z_0 \hat{z}  \tag{1.1} \\
-\ddot{x} &= - \frac{\mu}{|\vec{r}|^3} x_0 \hat{x} \tag{1.2} \\
-\ddot{y} &= - \frac{\mu}{|\vec{r}|^3} y_0 \hat{y} \tag{1.3} \\
-\ddot{z} &= - \frac{\mu}{|\vec{r}|^3} z_0 \hat{z} \tag{1.4} \\
+\ddot{x} &= - \frac{\mu}{\lvert \vec{r}\rvert ^3} x_0 \hat{x} \tag{1.2} \\
+\ddot{y} &= - \frac{\mu}{\lvert \vec{r}\rvert ^3} y_0 \hat{y} \tag{1.3} \\
+\ddot{z} &= - \frac{\mu}{\lvert \vec{r}\rvert ^3} z_0 \hat{z} \tag{1.4} \\
 \end{align}$$
 
 Which then is fed back into the [SciPy `odeint` function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.odeint.html) along with the initial velocity $`\vec{v_0}`$ for integration to determine the position and velocity vectors after time $`\Delta t`$. The "new" state vectors are then fed back into the equations for acceleration to continue the integration for every increment in the range of times being simulated.
@@ -31,14 +29,14 @@ Lastly, though not necessary for plotting, the Cartesian state vectors are used 
 
 $$\begin{align}
 \tag{2}
-\vec{e} = \frac{1}{\mu} \vec{v} \times (\vec{r} \times \vec{v}) - \frac{\vec{r}}{|\vec{r}|}
+\vec{e} = \frac{1}{\mu} \vec{v} \times (\vec{r} \times \vec{v}) - \frac{\vec{r}}{\lvert \vec{r}\rvert}
 \end{align}$$
 
 Which can be used to determine the true anomaly $`\nu`$ of the satellite:
 
 $$\begin{align}
 \tag{3}
-\theta &= \arccos \left( \frac{\vec{e} \cdot \vec{r}}{|\vec{e}| |\vec{r}|} \right)
+\theta &= \arccos \left( \frac{\vec{e} \cdot \vec{r}}{\lvert \vec{e}\rvert \lvert \vec{r}\rvert } \right)
 \end{align}$$
 
 $$\begin{align}
@@ -57,7 +55,7 @@ And the rest of the Keplerian elements can be computed using the `cartesian_2_ke
 
 Circular trajectories are the simplest orbits to predict as it is a special case of an elliptical orbit.
 
-First, circular trajectories are unique in that the eccentricity $`e=0`$, and therefore the semi-major axis $`a`$ is identical to the satellite's radial distance $`r`$ from the system's center of mass. This necessarily implies that the magnitude of the orbital velocity $`|\vec{v}|`$ is constant.
+First, circular trajectories are unique in that the eccentricity $`e=0`$, and therefore the semi-major axis $`a`$ is identical to the satellite's radial distance $`r`$ from the system's center of mass. This necessarily implies that the magnitude of the orbital velocity $`\lvert \vec{v} \rvert`$ is constant.
 
 From Kepler's Third Law, the orbital period of a satellite in a bound orbit ($`e<1`$) is proportional to $`a^3`$:
 
@@ -112,7 +110,7 @@ $$\begin{align}
 f(E) &= 0 = E - e \sin{E} - M(t) \tag{11}
 \end{align}$$
 
-Whose solution can be expressed as a Fourier series including a [Bessel function](https://en.wikipedia.org/wiki/Bessel_function) of the first kind $`J_x`$ as:
+Whose solution can be expressed as a Fourier series including a [Bessel function](https://en.wikipedia.org/wiki/Bessel_function) of the first kind $`J_n`$ as:
 
 $$\begin{align}
 E(t) &= M(t) + 2 \sum^{\infty}_{x=1}{\frac{J_n(xe)}{x} \sin(xM(t))} \tag{12}
