@@ -123,7 +123,7 @@ $$\begin{align}
 \nu &= E + 2 \arctan \left(\frac{\beta \sin{E}}{1-\beta \cos{E}}\right) \tag{13.2}
 \end{align}$$
 
-Finally, the Cartesian state vectors then can be determined with the `keplerian_2_cartesian` function.
+Finally, the Cartesian state vectors then can be determined with the [`keplerian_2_cartesian` function](Conversion-Functions#kep2cart).
 
 <a name="newton"/> 
 
@@ -182,6 +182,6 @@ The array of true anomalies then must be made negative at the same indices as ar
 
 To elaborate, the true anomaly is defined as the angle between a satellite's argument of periapsis and the position of the satellite, meaning the satellite's true anomaly at periapsis is $`0`$. So, when the satellite enters a massive planet's gravitational sphere of influence, the true anomaly (when omitting the above outlined steps) will be positive, implying that the satellite has already surpassed periapsis. However, if the true anomaly when the satellite enters an object's sphere of influence is negative, the implication is that, as the mean anomaly monotonically increases as a function of time, the satellite is instead approaching periapsis. Additionally, with respect to the application of this convention to a hyperbolic trajectory, the sign of the true anomaly is also the sign of the radial velocity of the satellite.
 
-Anyway, with the hyperbolic anomalies converted to the corresponding true anomalies, the state vectors can again be computed with the `keplerian_2_cartesian` function.
+Anyway, with the hyperbolic anomalies converted to the corresponding true anomalies, the state vectors can again be computed with the [`keplerian_2_cartesian` function](../Conversion-Functions#kep2cart).
 
 For more information on simulating hyperbolic trajectories, please see the [source](https://orbital-mechanics.space/time-since-periapsis-and-keplers-equation/hyperbolic-trajectory-example.html) and inspiration the Astrodynamics algorithm was adapted from.
