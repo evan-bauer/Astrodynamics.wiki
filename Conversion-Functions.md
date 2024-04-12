@@ -15,6 +15,7 @@ Below are the various conversions functions currently defined in Astrodynamics, 
 * [Convenience conversions](#convenience)
   - [Degrees to radians](#deg-rad)
   - [Radians to degrees](#rad-deg)
+  - [Vector to unit vector](#unit)
 
 <a name="traj-det"/>
 
@@ -298,4 +299,14 @@ The `degrees` function takes an angle measured in radians and returns the equiva
 
 $$\begin{align}
 \theta_{deg} &= \mathrm{mod} \left( 360\frac{\theta_{rad}}{2\pi}, 360 \right) \tag{25}
+\end{align}$$
+
+<a name="unit"/>
+
+### Vector to unit vector
+
+The `unit` function takes a vector $`\vec{v}`$ and returns a parallel vector with a magnitude of $`1`$ (the unit vector $`\hat{v}`$):
+
+$$\begin{align}
+\hat{v} &= \frac{\vec{v}}{\lvert \vec{v} \rvert} \tag{26}
 \end{align}$$
