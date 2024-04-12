@@ -18,9 +18,9 @@ From the initial position $`\vec{r_0}`$ and velocity $`\vec{v_0}`$ of the satell
 
 $$\begin{align}
 \vec{r_0} &= x_0 \hat{x} + y_0 \hat{y} + z_0 \hat{z}  \tag{1.1} \\
-\ddot{x} &= - \frac{\mu}{\lVert \vec{r}\rVert ^3} x_0 \hat{x} \tag{1.2} \\
-\ddot{y} &= - \frac{\mu}{\lVert \vec{r}\rVert ^3} y_0 \hat{y} \tag{1.3} \\
-\ddot{z} &= - \frac{\mu}{\lVert \vec{r}\rVert ^3} z_0 \hat{z} \tag{1.4} \\
+\ddot{x} &= - \frac{\mu}{\lvert \vec{r}\rvert ^3} x_0 \hat{x} \tag{1.2} \\
+\ddot{y} &= - \frac{\mu}{\lvert \vec{r}\rvert ^3} y_0 \hat{y} \tag{1.3} \\
+\ddot{z} &= - \frac{\mu}{\lvert \vec{r}\rvert ^3} z_0 \hat{z} \tag{1.4} \\
 \end{align}$$
 
 Which then is fed back into the [SciPy `odeint` function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.odeint.html) along with the initial velocity $`\vec{v_0}`$ for integration to determine the position and velocity vectors after time $`\Delta t`$. The "new" state vectors are then fed back into the equations for acceleration to continue the integration for every increment in the range of times being simulated.
@@ -29,14 +29,14 @@ Lastly, though not necessary for plotting, the Cartesian state vectors are used 
 
 $$\begin{align}
 \tag{2}
-\vec{e} = \frac{1}{\mu} \vec{v} \times (\vec{r} \times \vec{v}) - \frac{\vec{r}}{\lVert \vec{r}\rVert}
+\vec{e} = \frac{1}{\mu} \vec{v} \times (\vec{r} \times \vec{v}) - \frac{\vec{r}}{\lvert \vec{r}\rvert}
 \end{align}$$
 
 Which can be used to determine the true anomaly $`\nu`$ of the satellite:
 
 $$\begin{align}
 \tag{3}
-\theta &= \arccos \left( \frac{\vec{e} \cdot \vec{r}}{\lVert \vec{e} \lVert \vec{r}\rVert } \right)
+\theta &= \arccos \left( \frac{\vec{e} \cdot \vec{r}}{\lvert \vec{e} \rvert \lvert \vec{r}\rvert } \right)
 \end{align}$$
 
 $$\begin{align}
