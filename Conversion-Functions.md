@@ -11,6 +11,7 @@ Below are the various conversions functions currently defined in Astrodynamics, 
   - [True to hyperbolic](#true-hyp)
   - [Eccentric to true](#ecc-true)
   - [Hyperbolic to true](#hyp-true)
+  - [Hyperbolic to mean](#hyp-mean)
 * [Convenience conversions](#convenience)
   - [Degrees to radians](#deg-rad)
   - [Radians to degrees](#rad-deg)
@@ -260,6 +261,19 @@ $$\begin{align}
 \nu &= 2 \arctan \left( \sqrt{\frac{e + 1}{e - 1}} \text{tanh} \frac{F}{2} \right) \tag{22}
 \end{align}$$
 
+<a name="hyp-true"/>
+
+### Hyperbolic to true
+
+> [!NOTE]  
+> This function is **not defined** in the current version of Astrodynamics, but is anticipated to be included in a future release.
+
+Converting the hyperbolic anomaly to the mean anomaly is handled by the `hyperbolic_2_mean_anom` function and is equivalent to evaluating the [hyperbolic Kepler equation](https://en.wikipedia.org/wiki/Kepler's_equation#Hyperbolic_Kepler_equation) at the given hyperbolic anomaly:
+
+$$\begin{align}
+M &= e \text{sinh} F - F \tag{23}
+\end{align}$$
+
 <a name="convenience"/>
 
 ## Convenience conversion functions
@@ -273,7 +287,7 @@ This last section covers the few conversion functions included for convenience.
 The `radians` function takes an angle measured in degrees and returns the equivalent angle in radians within the domain $`0 \le \theta < 2 \pi \text{  rad}`$:
 
 $$\begin{align}
-\theta_{rad} &= \mathrm{mod} \left( 2 \pi \frac{\theta_{deg}}{360}, 2 \pi \right) \tag{23}
+\theta_{rad} &= \mathrm{mod} \left( 2 \pi \frac{\theta_{deg}}{360}, 2 \pi \right) \tag{24}
 \end{align}$$
 
 <a name="rad-deg"/>
@@ -283,5 +297,5 @@ $$\begin{align}
 The `degrees` function takes an angle measured in radians and returns the equivalent angle in degrees within the domain $`0 \le \theta < 360\degree`$:
 
 $$\begin{align}
-\theta_{deg} &= \mathrm{mod} \left( 360\frac{\theta_{rad}}{2\pi}, 360 \right) \tag{24}
+\theta_{deg} &= \mathrm{mod} \left( 360\frac{\theta_{rad}}{2\pi}, 360 \right) \tag{25}
 \end{align}$$
