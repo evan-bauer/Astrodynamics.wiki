@@ -42,12 +42,12 @@ $$\begin{align}
 $$\begin{align}
 \tag{4}
 \nu &= \begin{cases}
-   \theta & \text{if  $\vec{e} \cdot \vec{r} < 0$ or $\vec{e} \ge 1$} \\
+   \theta & \text{if  } \vec{e} \cdot \vec{r} < 0 \text{   or   } \vec{e} \ge 1 \\
    360 - \theta & \text{otherwise}
 \end{cases}
 \end{align}$$
 
-And the rest of the Keplerian elements can be computed using the `cartesian_2_keplerian` function.
+And the rest of the Keplerian elements can be computed using the [`cartesian_2_keplerian`](Conversion-Functions#cart2kep) function.
 
 <a name="analytical"/> 
 
@@ -79,7 +79,7 @@ M - M_0 &= n (t - t_0)  \tag{7.1} \\
 \nu &= n \Delta t + \nu_0 \tag{7.3}
 \end{align}$$
 
-Finally, the Cartesian state vectors representing the position and velocity vectors is calculated by supplying the `keplerian_2_cartesian` function with $`\mu`$ and the dictionary of Keplerian orbital elements for each increment of time.
+Finally, the Cartesian state vectors representing the position and velocity vectors is calculated by supplying the [`keplerian_2_cartesian`](Conversion-Functions#kep2cart) function with $`\mu`$ and the dictionary of Keplerian orbital elements for each increment of time.
 
 <a name="bessel"/> 
 
@@ -123,13 +123,13 @@ $$\begin{align}
 \nu &= E + 2 \arctan \left(\frac{\beta \sin{E}}{1-\beta \cos{E}}\right) \tag{13.2}
 \end{align}$$
 
-Finally, the Cartesian state vectors then can be determined with the [`keplerian_2_cartesian` function](Conversion-Functions#kep2cart).
+Finally, the Cartesian state vectors then can be determined with the [`keplerian_2_cartesian`](Conversion-Functions#kep2cart) function.
 
 <a name="newton"/> 
 
 ## Newton-Raphson Method - Hyperbolic Trajectories
 
-Simulating hyperbolic trajectories by determination of the true anomaly as a function of time is more accurate than ODE integration albeit more computationally expensive. Hyperbolic trajectories also have certain unique caveats setting them apart from bound orbits. The semi-major axis is negative, the eccentricity is greater than 1, and the orbit is aperiodic.
+Simulating hyperbolic trajectories by determination of the true anomaly as a function of time is more accurate than ODE integration albeit more computationally expensive. Hyperbolic trajectories also have certain unique caveats setting them apart from bound orbits: the semi-major axis is negative, the eccentricity is greater than 1, and the orbit is aperiodic, etc.
 
 As usual, before simulation, it is necessary to determine the initial mean anomaly $`M_0`$ and hyperbolic anomaly $`F_0`$:
 
@@ -163,12 +163,7 @@ $$\begin{align}
 |F| &\le \arccos\left(-\frac{1}{e}\right) \tag{18}
 \end{align}$$
 
-For the indices in the solution array where the hyperbolic anomaly is not within the allowed domain, $`360\degree`$ are subtracted from the angle, making the hyperbolic anomaly at those indices negative, ensuring they are in the allowed domain. The solution array is then converted to the corresponding true anomaly where the conversion considers the absolute value of the hyperbolic anomaly:
-
-$$\begin{align}
-\tanh \frac{|F|}{2} &= \sqrt{\frac{e-1}{e+1}} \tan{\frac{\nu}{2}} \tag{19.1} \\
-|\nu| &= 2 \arctan \left( \sqrt{\frac{e-1}{e+1}} \tanh{\frac{|F|}{2}}\right) \tag{19.2}
-\end{align}$$
+For the indices in the solution array where the hyperbolic anomaly is not within the allowed domain, $`360\degree`$ are subtracted from the angle, making the hyperbolic anomaly at those indices negative, ensuring they are in the allowed domain. The solutions are then converted to their equivalent true anomaly angles via applying the [`hyperbolic_2_true_anom`](Conversion-Functions#hyp-true) function to the *absolute values* of the estimated hyperbolic anomalies. 
 
 The array of true anomalies then must be made negative at the same indices as are negative in the array of hyperbolic anomalies, corresponding to a negative radial velocity. If the radial velocities are positive (and the satellite is moving away from the primary body), the hyperbolic anomalies can be converted to their equivalent true anomaly values without any special treatment. Why? Well:
 
@@ -182,6 +177,6 @@ The array of true anomalies then must be made negative at the same indices as ar
 
 To elaborate, the true anomaly is defined as the angle between a satellite's argument of periapsis and the position of the satellite, meaning the satellite's true anomaly at periapsis is $`0`$. So, when the satellite enters a massive planet's gravitational sphere of influence, the true anomaly (when omitting the above outlined steps) will be positive, implying that the satellite has already surpassed periapsis. However, if the true anomaly when the satellite enters an object's sphere of influence is negative, the implication is that, as the mean anomaly monotonically increases as a function of time, the satellite is instead approaching periapsis. Additionally, with respect to the application of this convention to a hyperbolic trajectory, the sign of the true anomaly is also the sign of the radial velocity of the satellite.
 
-Anyway, with the hyperbolic anomalies converted to the corresponding true anomalies, the state vectors can again be computed with the [`keplerian_2_cartesian` function](../Conversion-Functions#kep2cart).
+Anyway, with the hyperbolic anomalies converted to the corresponding true anomalies, the state vectors can again be computed with the [`keplerian_2_cartesian`](Conversion-Functions#kep2cart) function.
 
 For more information on simulating hyperbolic trajectories, please see the [source](https://orbital-mechanics.space/time-since-periapsis-and-keplers-equation/hyperbolic-trajectory-example.html) and inspiration the Astrodynamics algorithm was adapted from.
