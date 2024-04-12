@@ -25,11 +25,11 @@ The `escape` function takes two `Satellite` objects (one is the object on an esc
 Making the patched conic approximation for a satellite escaping a SOI is pretty straightforward vector addition, though admittedly, it is difficult to represent mathematically in a neat fashion:
 
 $$\begin{align}
-\vec{r}_{\oslash \text{wrt} \odot} &= \vec{r} _{\oslash \text{wrt} \odot} + \vec{r} _{\oslash \text{wrt} \oplus} \tag{1.1}
+\vec{r}_{\oslash \text{ wrt } \odot} &= \vec{r} _{\oslash \text{ wrt } \odot} + \vec{r} _{\oslash \text{ wrt } \oplus} \tag{1.1}
 \end{align}$$
 
 $$\begin{align}
-\vec{v}_{\oslash \text{wrt} \odot} &= \vec{v} _{\oslash \text{wrt} \odot} + \vec{v} _{\oslash \text{wrt} \oplus} \tag{1.2}
+\vec{v}_{\oslash \text{ wrt } \odot} &= \vec{v} _{\oslash \text{ wrt } \odot} + \vec{v} _{\oslash \text{ wrt } \oplus} \tag{1.2}
 \end{align}$$
 
 Translated to English, the position of the satellite with respect to (abbr. wrt) the star is the sum of the position of the planet to the star and the position of the satellite with respect to the planet, and same goes for finding the velocity vector. From here, the trajectory parameters are calculated using the [`cartesian_2_keplerian`](Conversion-Functions#cart2kep) function, which returns the six Keplerian orbital elements of the satellite in its trajectory relative to the star.
