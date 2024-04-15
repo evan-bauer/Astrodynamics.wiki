@@ -48,11 +48,11 @@ h^2 &= \begin{cases}
 \end{cases}
 \end{align}$$
 
-Next, we need to evaluate the length of the semi-latus rectum $`l`$:
+Next, we need to evaluate the length of the semi-latus rectum $`\ell`$:
 
 $$\begin{align}
 \tag{3}
-l &= \begin{cases}
+\ell &= \begin{cases}
    a & \text{if } e = 1 \\
    a (1 - e^2)  & \text{if } e < 1 \\
    -a (e^2 - 1) & \text{if } e > 1
@@ -62,7 +62,7 @@ l &= \begin{cases}
 Which is then used to determine the magnitude of the position vector $`r`$ at the corresponding true anomaly:
 
 $$\begin{align}
-r &= \frac{l}{1 + e \cos{\nu}}   \tag{4}
+r &= \frac{\ell}{1 + e \cos{\nu}}   \tag{4}
 \end{align}$$
 
 Now, both the position and velocity vectors must be defined with respect to the perifocal frame, denoted by the subscript $`p`$:: 
@@ -166,9 +166,6 @@ Code adapted from: https://orbital-mechanics.space/classical-orbital-elements/or
 <a name="anomaly"/>
 
 ## Anomaly conversion
-
-> [!CAUTION]  
-> This section is under construction and incomplete. 
 
 The following functions are each defined in Astrodynamics and are specifically for converting between various anomaly types. 
 
