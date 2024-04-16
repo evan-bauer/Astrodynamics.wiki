@@ -7,6 +7,10 @@ This page covers the various functions defined to compute specific physical quan
    - [Escaping a SOI](#escape)
    - [Entering a SOI](#encounters)
 * [Physical quantities](#physical-quantities)
+   - [Sphere of influence](#soi)
+   - [Reduced mass](#reduced-mass)
+   - [Gravitational potential](#u-grav)
+   - [Centrifugal potential](#u-cf)
 
 <a name="patched-conics"/>
 
@@ -36,12 +40,68 @@ Translated to English, the position of the satellite with respect to (abbr. wrt)
 
 <a name="encounters"/>
 
-## Entering a SOI
+### Entering a SOI
 
 When it comes to a satellite on a trajectory around a star, when the satellite enters (encounters) the SOI of a planet, the patched conic approximation dictates that the satellite is only influenced by the gravitational force of the planet. In reality, this is inaccurate; any object with mass experiences the gravitational force from another object with mass regardless of the distance between the two. In practice, the scale of the numbers we're working with is so great that the force of gravity from a more distant, more massive body is effectively negligible for short-term considerations. Conversely, this discrepancy *does* play a role in the long-term evolution of a multiple-body system, like those resulting in the evolution of planetary orbits over the course of millions of years, or the very gradual increase of the [Moon's semi-major axis](https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/) in it orbit around Earth.
+
+Similar to the previous function, determination of the satellite's new trajectory about the encountered planet can be determined via basic vector operations, transforming the relative position and velocity vectors from the star's reference frame to the planet's:
+
+$$\begin{align}
+\vec{r}_{\oslash \text{ wrt } \oplus} &= \vec{r} _{\oslash \text{ wrt } \odot} - \vec{r} _{\oplus \text{ wrt } \odot} \tag{2.1}
+\end{align}$$
+
+$$\begin{align}
+\vec{v}_{\oslash \text{ wrt } \oplus} &= \vec{v} _{\oslash \text{ wrt } \odot} - \vec{v} _{\oplus \text{ wrt } \odot} \tag{2.2}
+\end{align}$$
+
+In English, the position of the satellite with respect to (abbr. wrt) the planet is the difference between the satellite's position relative to the star and the position of the planet relative to the star. From here, the trajectory parameters are calculated using the [`cartesian_2_keplerian`](Conversion-Functions#cart2kep) function, which returns the six Keplerian orbital elements of the satellite in its trajectory relative to the encountered planet.
 
 <a name="physical-quantities"/>
 
 ## Physical quantities
 
 
+
+<a name="soi"/>
+
+### Sphere of influence
+
+A body's sphere of influence (abbr. SOI) is a measure of the radius away from a source of gravitation where the force of gravity from a planet is equivalent in magnitude to the force of gravity from an even more massive object like a star. This radius is particularly important for determining where a satellite is subjected to the most powerful acceleration and is especially useful in making patched conic approximations. While there is a more precise expression for finding this radius, the `r_soi` function uses the more common, general relation to determine the radius of the SOI $`r_{\text{SOI}}`$:
+
+$$\begin{align}
+r_{\text{SOI}} &= r \frac{m}{M}^{\frac{2}{5}} \tag{3}
+\end{align}$$
+
+Where $`m`$ is the mass of the secondary object (like a planet), $`M`$ is the mass of the primary object (like a star), and $`r`$ is the distance between the two bodies.
+
+<a name="reduced-mass"/>
+
+### Reduced mass
+
+The reduced mass of a two-body system $`\rho`$, (often $`\mu`$) is evaluated by the `reduced_mass` function and is exclusively utilized in one of the plotting functions and is given by:
+
+$$\begin{align}
+\rho &= \frac{Mm}{M + m} \tag{4}
+\end{align}$$
+
+Where again, $`m`$ is the mass of the secondary object (like a planet) and $`M`$ is the mass of the primary object (like a star).
+
+<a name="u-grav"/>
+
+### Gravitational potential
+
+The `U_gravitational` function takes a value for a radial distance, and the masses of two bodies and computes the gravitational potential energy at the given radial distance:
+
+$$\begin{align}
+U_{\text{grav}}&= - \frac{GMm}{r} \tag{5}
+\end{align}$$
+
+<a name="u-cf"/>
+
+### Centrifugal potential
+
+The `U_centrifugal` function takes the same arguments as [`U_gravitational`](#u-grav) along with one more for the object's specific angular momentum $`h`$. The reduced mass of the system is internally computed and is represented as $`\rho`$:
+
+$$\begin{align}
+U_{\text{cf}} &= \frac{\left(\rho h \right)^2}{2 \rho r^2} \tag{6}
+\end{align}$$
