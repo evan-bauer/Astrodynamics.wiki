@@ -1,8 +1,5 @@
 This page covers the various functions defined to compute specific physical quantities, and are largely defined for convenience. Also included on this page are the two functions related to making patched-conic approximations when a simulated satellite crosses a celestial body's gravitational [sphere of influence](https://en.wikipedia.org/wiki/Sphere_of_influence_(astrodynamics)) (SOI).
 
-> [!WARNING]
-> This page is still under construction and thus incomplete.
-
 * [Conic patching functions](#patched-conics)
    - [Escaping a SOI](#escape)
    - [Entering a SOI](#encounters)
@@ -170,7 +167,7 @@ $$\begin{align}
 The `mean_angular_motion` function takes the standard gravitational parameter of a two-body system and an optional argument for the semi-major axis. If the semi-major axis is not provided, it is assumed that the trajectory is parabolic and therefore $`n=\sqrt{\mu}`$. Otherwise:
 
 $$\begin{align}
-\mu &= \sqrt{\frac{\mu}{|a|^3}} \tag{11}
+n &= \sqrt{\frac{\mu}{|a|^3}} \tag{11}
 \end{align}$$
 
 <a name="true-anomaly-vectors"/>
@@ -180,7 +177,7 @@ $$\begin{align}
 The `true_anom_from_vectors` function takes the same arguments as the [`eccentricity_vector`](#eccentricity-vector) function, and returns the true anomaly of a satellite at the given position. The first step to determine the true anomaly $`\nu`$ is to compute the eccentricity vector $`\vec{e}`$ to determine the un-adjusted angle $`\theta`$:
 
 $$\begin{align}
-\theta &= \arccos \left( \frac{\vec{e} \cdot \vec{r}}{|\vec{e}||\vec{r}} \right) \tag{12}
+\theta &= \arccos \left( \frac{\vec{e} \cdot \vec{r}}{|\vec{e}||\vec{r}|} \right) \tag{12}
 \end{align}$$
 
 Then, the angle is interpreted in the context of the eccentricity and [radial velocity](#radial-velocity) $`v_r`$: 
