@@ -48,7 +48,7 @@ h^2 &= \begin{cases}
 \end{cases}
 \end{align}$$
 
-Next, we need to evaluate the length of the semi-latus rectum $`\ell`$:
+Next, we need to evaluate the length of the [semi-latus rectum](Physics-Functions#semi-latus-rectum) $`\ell`$:
 
 $$\begin{align}
 \tag{3}
@@ -225,7 +225,6 @@ $$\begin{align}
 E &= \arctan \left( \sqrt{1 - e^2} \frac{\sin \nu}{e + \cos \nu} \right) \tag{19}
 \end{align}$$
 
-
 <a name="true-hyp"/>
 
 ### True to hyperbolic
@@ -263,7 +262,7 @@ $$\begin{align}
 
 ### Hyperbolic to true
 
-> [!NOTE]  
+> [!CAUTION]  
 > This function is **not defined** in the current version of Astrodynamics, but is anticipated to be included in a future release.
 
 Converting the hyperbolic anomaly to the mean anomaly is handled by the `hyperbolic_2_mean_anom` function and is equivalent to evaluating the [hyperbolic Kepler equation](https://en.wikipedia.org/wiki/Kepler's_equation#Hyperbolic_Kepler_equation) at the given hyperbolic anomaly:
