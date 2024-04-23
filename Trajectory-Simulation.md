@@ -64,14 +64,14 @@ $$\begin{equation}
 T^2 \propto a^3
 \end{equation}$$
 
-The mean angular motion of the satellite in its circular orbit is then closely related to the above, and is therefore useful in determining the true anomaly $`\nu`$ of the satellite along its orbit after $`\Delta t`$ span of time from $`\nu_0`$. Given that the mean anomaly $`M`$ is equivalent to the true anomaly, the mean angular motion $`n`$ of the satellite is proportional to the system's standard gravitational parameter $`\mu`$:
+The [mean angular motion](Physics-Functions#mean-angular-motion) of the satellite in its circular orbit is then closely related to the above, and is therefore useful in determining the true anomaly $`\nu`$ of the satellite along its orbit after $`\Delta t`$ span of time from $`\nu_0`$. Given that the mean anomaly $`M`$ is equivalent to the true anomaly, the mean angular motion $`n`$ of the satellite is proportional to the system's standard gravitational parameter $`\mu`$:
 
 $$\begin{equation}
 \tag{6}
 n = \sqrt{\frac{\mu}{a^3}}
 \end{equation}$$
 
-Then, Kepler's equation can be used in conjunction with the equation for mean angular motion to determine the true anomaly of the satellite from its initial mean anomaly $`M_0`$ (which in the case of circular orbits is identical to $`\nu_0`$) after length of time $`\Delta t`$:
+Then, Kepler's equation can be used in conjunction with the equation for [mean angular motion](Physics-Functions#mean-angular-motion) to determine the true anomaly of the satellite from its initial mean anomaly $`M_0`$ (which in the case of circular orbits is identical to $`\nu_0`$) after length of time $`\Delta t`$:
 
 $$\begin{align}
 M - M_0 &= n (t - t_0)  \tag{7.1} \\
