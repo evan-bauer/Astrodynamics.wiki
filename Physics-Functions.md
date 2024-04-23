@@ -71,7 +71,7 @@ In English, the position of the satellite with respect to (abbr. wrt) the planet
 A body's sphere of influence (abbr. SOI) is a measure of the radius away from a source of gravitation where the force of gravity from a planet is equivalent in magnitude to the force of gravity from an even more massive object like a star. This radius is particularly important for determining where a satellite is subjected to the most powerful acceleration and is especially useful in making patched conic approximations. While there is a more precise expression for finding this radius, the `r_soi` function uses the more common, general relation to determine the radius of the SOI $`r_{\text{SOI}}`$:
 
 $$\begin{align}
-r_{\text{SOI}} &= r \frac{m}{M}^{\frac{2}{5}} \tag{3}
+r_{\text{SOI}} &= r \left( \frac{m}{M} \right)^{\frac{2}{5}} \tag{3}
 \end{align}$$
 
 Where $`m`$ is the mass of the secondary object (like a planet), $`M`$ is the mass of the primary object (like a star), and $`r`$ is the distance between the two bodies.
