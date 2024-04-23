@@ -11,6 +11,11 @@ This page covers the various functions defined to compute specific physical quan
    - [Reduced mass](#reduced-mass)
    - [Gravitational potential](#u-grav)
    - [Centrifugal potential](#u-cf)
+   - [Standard gravitational parameter](#grav-param)
+   - [Radial velocity](#radial-velocity)
+   - [Semi-latus rectum](#semi-latus-rectum)
+   - [Eccentricity vector](#eccentricity-vector)
+   - [Mean angular motion](#mean-angular-motion)
 
 <a name="patched-conics"/>
 
@@ -104,4 +109,87 @@ The `U_centrifugal` function takes the same arguments as [`U_gravitational`](#u-
 
 $$\begin{align}
 U_{\text{cf}} &= \frac{\left(\rho h \right)^2}{2 \rho r^2} \tag{6}
+\end{align}$$
+
+<a name="grav-param"/>
+
+### Standard gravitational parameter
+
+The `grav_param` function takes two arguments, both for the masses of each body in a two-body system and returns the [standard gravitational parameter](https://en.wikipedia.org/wiki/Standard_gravitational_parameter) $`\mu`$ of that two-body system in units of $`\text{m}^3 \text{s}^{-2}`$:
+
+$$\begin{align}
+\mu &= G \left( M + m \right) \tag{7}
+\end{align}$$
+
+When $`\mu`$ is computed through the `Satellite` class, if the less-massive body was created with `negligible=True`, the value returned will instead be given as: $`\mu \approx\ GM`$.
+
+<a name="radial-velocity"/>
+
+### Radial velocity
+
+The `radial_velocity` function takes position $`\vec{r}`$ and velocity $`\vec{v}`$ vectors and returns the magnitude of the radial velocity vector $`v_r`$:
+
+$$\begin{align}
+v_r &= \vec{v} \cdot \hat{r} \tag{8}
+\end{align}$$
+
+Where $`\hat{r}`$ is the [unit position vector](Conversion-Functions#unit), and the sign of $`v_r`$ corresponds to the direction of the relative motion, where a positive radial velocity indicates the bodies are moving away from one another and a negative velocity indicates a decreasing radial distance between the two.
+
+<a name="semi-latus-rectum"/>
+
+### Semi-latus rectum
+
+> [!CAUTION]
+> This function is currently incompatible with parabolic orbits ($`e=1`$), and will raise a `NotImplementedError`.
+
+The `semi_latus_rectum` function takes two arguments, one for the semi-major axis $`a`$ and the other for the eccentricity $`e`$, and computes the relevant semi-latus rectum $`\ell`$:
+
+$$\begin{align}
+\tag{9}
+\ell &= \begin{cases}
+   a & \text{if } e = 1 \\
+   a (1 - e^2)  & \text{if } e < 1 \\
+   -a (e^2 - 1) & \text{if } e > 1
+\end{cases}
+\end{align}$$
+
+<a name="eccentricity-vector"/>
+
+### Eccentricity vector
+
+The `eccentricity_vector` function takes the same arguments as [`radial_velocity`](#radial_velocity) along with one more for the system's standard gravitational parameter $`\mu`$, and returns the eccentricity in vector form:
+
+$$\begin{align}
+\vec{e} &= \frac{1}{\mu} \left( \vec{v} \times \left( \vec{r} \times \vec{v} \right)\right) - \hat{r} \tag{10}
+\end{align}$$
+
+<a name="mean-angular-motion"/>
+
+### Mean angular motion
+
+The `mean_angular_motion` function takes the standard gravitational parameter of a two-body system and an optional argument for the semi-major axis. If the semi-major axis is not provided, it is assumed that the trajectory is parabolic and therefore $`n=\sqrt{\mu}`$. Otherwise:
+
+$$\begin{align}
+\mu &= \sqrt{\frac{\mu}{|a|^3}} \tag{11}
+\end{align}$$
+
+<a name="true-anomaly-vectors"/>
+
+### True anomaly from state vectors
+
+The `true_anom_from_vectors` function takes the same arguments as the [`eccentricity_vector`](#eccentricity-vector) function, and returns the true anomaly of a satellite at the given position. The first step to determine the true anomaly $`\nu`$ is to compute the eccentricity vector $`\vec{e}`$ to determine the un-adjusted angle $`\theta`$:
+
+$$\begin{align}
+\theta &= \arccos \left( \frac{\vec{e} \cdot \vec{r}}{|\vec{e}||\vec{r}} \right) \tag{12}
+\end{align}$$
+
+Then, the angle is interpreted in the context of the eccentricity and [radial velocity](#radial-velocity) $`v_r`$: 
+
+$$\begin{align}
+\tag{13}
+\nu &= \begin{cases}
+   \theta  & \text{if }  v_r > 0 \\
+   360\degree - \theta & \text{if } v_r < 0 \text{ and } |\vec{e}| < 1 \\
+   -\theta & \text{if }  v_r < 0 \text{ and } |\vec{e}| \ge 1
+\end{cases}
 \end{align}$$
